@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Dhrishti 💜</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+body{
+margin:0;font-family:Poppins,sans-serif;
+background:linear-gradient(135deg,#f5e9ff,#e6d5ff,#d8c1ff);
+overflow-x:hidden;color:#4b2e68;
+}
+.section{padding:70px 20px;text-align:center}
+.card{background:rgba(255,255,255,.45);backdrop-filter:blur(10px);padding:25px;border-radius:25px;max-width:900px;margin:auto;box-shadow:0 8px 25px rgba(0,0,0,.1)}
+h1,h2{font-family:'Great Vibes',cursive}
+input,button{padding:12px;border:none;border-radius:12px}
+button{cursor:pointer;background:#b78cff;color:white}
+.hidden{display:none}
+.heart,.petal,.sparkle{position:fixed;pointer-events:none;animation:float 10s linear infinite}
+@keyframes float{from{transform:translateY(100vh)}to{transform:translateY(-120px)}}
+.gallery img{width:180px;height:180px;object-fit:cover;border-radius:20px;margin:8px}
+.reason{margin:10px;padding:12px;background:#fff;border-radius:12px}
+.gift,.bouquet,.cake{font-size:55px;cursor:pointer;margin:15px;display:inline-block;transition:.3s}
+.gift:hover,.bouquet:hover,.cake:hover{transform:scale(1.15)}
+.popup{
+display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);
+justify-content:center;align-items:center;z-index:999;
+}
+.popup-content{
+background:white;padding:25px;border-radius:20px;max-width:500px;text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div id="login" class="section">
+<div class="card">
+<h1>💜 Birthday Surprise 💜</h1>
+<p>Enter Password</p>
+<input id="pass" type="password">
+<button onclick="checkPass()">Unlock</button>
+</div>
+</div>
+
+<div id="site" class="hidden">
+
+<section class="section">
+<div class="card">
+<h1>Happy Birthday Dhrishti 🎂💜</h1>
+<p>Welcome to your special birthday website!</p>
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+<h2>💌 Birthday Letter</h2>
+<p>
+Dear Dhrishti, today is all about celebrating the wonderful person you are.
+Your kindness, laughter, creativity and warmth make life brighter for everyone around you.
+May this year bring countless smiles, beautiful memories, success, happiness and everything your heart wishes for.
+Thank you for being such an amazing friend. Happy Birthday! 💜✨
+</p>
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+<h2>14 Reasons You're Amazing</h2>
+<div id="reasons"></div>
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+<h2>🎁 Surprise Gifts</h2>
+<div class="gift" onclick="wish('You deserve endless happiness! 💜')">🎁</div>
+<div class="gift" onclick="wish('May all your dreams come true! ✨')">🎁</div>
+<div class="gift" onclick="wish('Keep smiling forever! 🌸')">🎁</div>
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+<h2>💐 Click the Bouquet</h2>
+<div class="bouquet" onclick="wish('A bouquet full of love, joy and birthday wishes! 💐')">💐</div>
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+<h2>🎂 Interactive Cake</h2>
+<div class="cake" onclick="startFireworks()">🎂</div>
+<p>Click the cake to celebrate!</p>
+</div>
+</section>
+
+<section class="section">
+<div class="card gallery">
+<h2>📸 Memories Gallery</h2>
+<img src="https://picsum.photos/300?1">
+<img src="https://picsum.photos/300?2">
+<img src="https://picsum.photos/300?3">
+<img src="https://picsum.photos/300?4">
+</div>
+</section>
+
+<section class="section">
+<div class="card">
+<h2>Made by Shoury 💜</h2>
+</div>
+</section>
+
+</div>
+
+<div class="popup" id="popup">
+<div class="popup-content">
+<h2>💜 Surprise</h2>
+<p id="popupText"></p>
+<button onclick="closePopup()">Close</button>
+</div>
+</div>
+
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function checkPass(){
+if(document.getElementById("pass").value==="dhrishti123"){
+document.getElementById("login").style.display="none";
+document.getElementById("site").classList.remove("hidden");
+document.getElementById("music").play();
+generateEffects();
+}else alert("Wrong Password");
+}
+
+function wish(text){
+document.getElementById("popupText").innerText=text;
+document.getElementById("popup").style.display="flex";
+}
+function closePopup(){document.getElementById("popup").style.display="none";}
+
+const reasons=[
+"Your smile","Your kindness","Your positivity","Your creativity",
+"Your humor","Your caring nature","Your confidence","Your intelligence",
+"Your support","Your honesty","Your style","Your energy",
+"Your uniqueness","Simply being you"
+];
+reasons.forEach(r=>{
+let d=document.createElement("div");
+d.className="reason";
+d.innerText="💜 "+r;
+document.getElementById("reasons").appendChild(d);
+});
+
+function generateEffects(){
+for(let i=0;i<40;i++){
+let h=document.createElement("div");
+h.className=Math.random()>0.5?"heart":"petal";
+h.innerHTML=Math.random()>0.5?"💜":"🌸";
+h.style.left=Math.random()*100+"vw";
+h.style.animationDuration=(5+Math.random()*8)+"s";
+document.body.appendChild(h);
+}
+}
+
+function startFireworks(){
+for(let i=0;i<25;i++){
+setTimeout(()=>{
+let f=document.createElement("div");
+f.innerHTML="✨";
+f.style.position="fixed";
+f.style.left=Math.random()*100+"vw";
+f.style.top=Math.random()*80+"vh";
+f.style.fontSize="40px";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),1200);
+},i*100);
+}
+wish("Happy Birthday Dhrishti! 🎉🎂💜");
+}
+</script>
+</body>
+</html>
